@@ -1,11 +1,12 @@
 package Projekt1;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Player 
 {
     private String name;
     private int points;
-    private ArrayList<Die> dices = new ArrayList<Die>();
+    private List<Die> dice = new ArrayList<Die>();
 
     Player(String name)
     {
@@ -33,44 +34,53 @@ public class Player
         this.points = points;
     }
 
-    public ArrayList<Die> getDices() 
+    //This method is used for getting all the dice for one player. If there is only one player, the list will only contain one dice.
+    public List<Die> getDice() 
     {
-        return dices;
+        return dice;
     }
 
-    public void setDices(ArrayList<Die> dices) 
+    public void setDice(List<Die> dice) 
     {
-        this.dices = dices;
+        this.dice = dice;
     }
 
-    public void rollDices()
+    //This method rolls all the dice for one player.
+    public void rollDice()
     {
-        for (Die dice : dices)
+        for (Die die : dice)
         {
-            dice.roll();
+            die.roll();
         } 
     }
 
+    //This method is used for both oneplayer guessing game and the multiplayer game. In the one player game the input will be one 
+    //and in the multiplayer game the input will be the sum of the dice.
     public void increaseScore(int score)
     {
         points += score;
-    }
-
-    /*public void addDie(int numberOfSides)
-    {
-        Die newDice = new Die(numberOfSides);        
-        dices.add(newDice);
-    }*/
+    }  
 
     //This method is useful during development and testing. Requires the method printDie in class Die.
     public void printPlayer()
     {
         System.out.println("Name: " + name);
         System.out.println("Points: " + points);
-        for (Die dice : dices)
+        for (Die die : dice)
         {
-            dice.printDie();
+            die.printDie();
         }
+    }
+
+    public int getSumOfDice()
+    {
+        int sumOfDice = 0;
+        for (Die die : dice)
+        {
+            sumOfDice += die.getCurrentRoll();
+        }
+
+        return sumOfDice;
     }
 
     
